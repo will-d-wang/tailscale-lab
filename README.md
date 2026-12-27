@@ -9,7 +9,7 @@ NAT routers, and three nodes. Tailscale is built from source at a pinned commit.
                  ctl .10   derp1 .11   derp2 .12   relay .30
 
 This is an independent project, not affiliated with Tailscale. The write-up is
-[When Tailscale Gets Stuck on a Relay](https://wangwill.ca/blog/tailscale-relay-case-study).
+[When Tailscale Gets Stuck on a Relay](https://wangwill.ca/blog/tailscale-architecture/relay-case-study).
 
 ## Run it
 
