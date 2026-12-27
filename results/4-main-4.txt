@@ -1,0 +1,4 @@
+before: direct 203.0.113.22:41641
+a->b is 'DERP derp2' after 6562 ms
+a->b still 'DERP derp2' after 60 s
+CallMeMaybe sent since the change: a=24 b=1

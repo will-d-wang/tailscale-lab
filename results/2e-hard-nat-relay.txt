@@ -1,0 +1,28 @@
+	* MappingVariesByDestIP: true
+	* PortMapping: 
+pong from b (100.64.0.2) via DERP(derp2) in 1ms
+pong from b (100.64.0.2) via DERP(derp2) in 0s
+pong from b (100.64.0.2) via DERP(derp2) in 0s
+pong from b (100.64.0.2) via DERP(derp2) in 0s
+pong from b (100.64.0.2) via DERP(derp2) in 0s
+pong from b (100.64.0.2) via DERP(derp2) in 0s
+pong from b (100.64.0.2) via DERP(derp2) in 0s
+pong from b (100.64.0.2) via DERP(derp2) in 0s
+direct connection not established
+path: DERP derp2
+
+[1m== turn node 'relay' (public IP) into a peer relay, with a policy grant[0m
+2026-12-27T18:31:30Z INF Policy reload completed with changes policy.changed=true route.changes=0 total.changes=1
+2026-12-27T18:31:30Z INF http request bytes=0 elapsed=157.850269 method=POST path=/machine/map proto=HTTP/2.0 remote=203.0.113.30:52732 status=200
+[
+  "100.64.0.1",
+  "100.64.0.2",
+  "100.64.0.3"
+]
+a->b is 'peer-relay 203.0.113.30:40000:vni:1' after 118 ms
+385 packets transmitted, 385 received, 0% packet loss, time 39938ms
+longest gap between replies: 0.11 s
+pong from b (100.64.0.2) via peer-relay(203.0.113.30:40000:vni:1) in 0s
+pong from b (100.64.0.2) via peer-relay(203.0.113.30:40000:vni:1) in 0s
+pong from b (100.64.0.2) via peer-relay(203.0.113.30:40000:vni:1) in 0s
+direct connection not established

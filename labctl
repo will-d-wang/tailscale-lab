@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Host-side wrapper. The container has no Docker network, so nothing in the
+# lab can reach the internet, this machine, or a real tailnet.
+set -euo pipefail
+cd "$(dirname "$0")"
+C=${LAB:-ts-lab}   # set LAB=name to run several independent labs at once
+case "${1:-help}" in
+  build) docker build -q -t ts-lab . ;;
+  up)
+    docker rm -f $C >/dev/null 2>&1 || true
+    docker run -d --rm --init --name $C --network none --device /dev/net/tun \
+      --cap-add NET_ADMIN --cap-add SYS_ADMIN --cap-add NET_RAW \
+      --security-opt apparmor=unconfined \
+      -v "$PWD/bin:/lab/bin:ro" -v "$PWD/lab:/lab/lab:ro" ts-lab >/dev/null
+    docker exec $C bash /lab/lab/setup.sh ;;
+  exp)   # fresh lab, one experiment, 100 s limit, clean up
+    f=$2; C=ts-lab-$f${TAG:-}; export LAB=$C; trap 'docker rm -f $C >/dev/null 2>&1' EXIT
+    OUT=$(./labctl up 2>&1) || { echo "lab failed to start:"; tail -15 <<<"$OUT"; exit 1; }
+    docker exec $C timeout ${LIMIT:-100} bash "/lab/lab/$f.sh" "${@:3}" ;;
+  run)   shift; f=$1; shift; docker exec $C bash "/lab/lab/$f.sh" "$@" ;;
+  sh)    shift; docker exec -it $C ip netns exec "${1:-a}" bash ;;
+  x)     shift; docker exec $C bash -c ". /lab/lab/lib.sh; $*" ;;
+  down)  docker rm -f $C >/dev/null ;;
+  *) echo "usage: ./labctl build | up | exp <experiment> | run <experiment> | sh <a|b|relay|ra|rb|ctl|derp1> | x '<cmd>' | down" ;;
+esac

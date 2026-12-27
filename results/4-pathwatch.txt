@@ -1,0 +1,17 @@
+
+[1m== easy NATs[0m
+pathwatch_peer_path{peer="a",path="direct"} 1
+pathwatch_peer_path{peer="b",path="direct"} 1
+pathwatch_peer_path{peer="relay",path="direct"} 1
+pathwatch_peer_latency_seconds{peer="a"} 0.000260879
+pathwatch_peer_latency_seconds{peer="b"} 0.000232788
+pathwatch_peer_latency_seconds{peer="relay"} 0.000258668
+
+[1m== block UDP at a's router[0m
+pathwatch_peer_path{peer="a",path="derp"} 1
+pathwatch_peer_path{peer="b",path="direct"} 1
+pathwatch_peer_path{peer="relay",path="direct"} 1
+pathwatch_peer_latency_seconds{peer="a"} 0.000489326
+pathwatch_peer_latency_seconds{peer="b"} 0.000288928
+pathwatch_peer_latency_seconds{peer="relay"} 0.000223318
+2026/12/27 18:31:37 served a (lab)

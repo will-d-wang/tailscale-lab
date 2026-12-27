@@ -1,0 +1,40 @@
+
+[1m== netcheck on a[0m
+2026/12/27 18:31:16 portmap: monitor: gateway and self IP changed: gw=192.168.1.1 self=192.168.1.2
+Report:
+	* Time: 2026-12-27 18:31:16.943094453Z
+	* UDP: true
+	* IPv4: yes, 203.0.113.21:45385
+	* IPv6: no, but OS has support
+	* MappingVariesByDestIP: false
+	* PortMapping: 
+	* Nearest DERP: Lab derp2
+	* DERP latency:
+		- derp2: 200µs   (Lab derp2)
+		- derp1: 200µs   (Lab derp1)
+
+[1m== restart a and b so no path is known, then ping[0m
+ping "100.64.0.2" timed out
+pong from b (100.64.0.2) via 203.0.113.22:41641 in 0s
+
+[1m== why: path events recorded by a's magicsock[0m
+{"What":"updateFromNode-DERP","From":"","To":"127.3.3.40:901"}
+{"What":"updateFromNode-new-Endpoints","From":"null","To":"[\"203.0.113.22:41641\",\"192.168.2.2:41641\"]"}
+{"What":"handlePongConnLocked-bestAddr-update","From":"{}","To":"{}"}
+{"What":"handlePongConnLocked-bestAddr-latency","From":"{}","To":"{}"}
+
+[1m== what the coordination server told a about b[0m
+{
+  "Name": "b.tailnet.test.",
+  "Key": "nodekey:665880747bf8d9913e968006584970e2dbe2ce9981b2082cc25739cd6c806837",
+  "DiscoKey": "discokey:2d77e6b5c4ad59ccba2216d33a529df5a950f17d349d9e5c4d01178877da066f",
+  "Endpoints": [
+    "203.0.113.22:41641",
+    "192.168.2.2:41641"
+  ],
+  "HomeDERP": 901,
+  "AllowedIPs": [
+    "100.64.0.2/32",
+    "fd7a:115c:a1e0::2/128"
+  ]
+}

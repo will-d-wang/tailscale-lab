@@ -1,0 +1,9 @@
+before: direct 203.0.113.22:41641
+
+[1m== block all UDP at a's router[0m
+a->b is 'DERP derp1' after 6512 ms
+
+[1m== unblock[0m
+a->b is 'direct 203.0.113.22:41641' after 1552 ms
+231 packets transmitted, 168 received, 27.2727% packet loss, time 23920ms
+longest gap between replies: 6.66 s

@@ -1,0 +1,13 @@
+8 packets transmitted, 8 received, 0% packet loss, time 2129ms
+rtt min/avg/max/mdev = 0.341/0.968/4.780/1.446 ms
+2026/12/27 18:31:21 Accept: ICMPv4{100.64.0.1:0 > 100.64.0.2:0} 84 ok out
+2026/12/27 18:31:21 magicsock: adding connection to derp-902 for [RR1DE]
+2026/12/27 18:31:21 magicsock: derp route for [RR1DE] set to derp-902 (their home)
+2026/12/27 18:31:21 magicsock: disco: disco.Parse = *disco.Ping, <nil>
+2026/12/27 18:31:21 magicsock: disco: node [RR1DE] changed key from discokey:716d1cda7b464385bcbcc9760d56711d2ad258d62f7c5ebdbf7d0f3f94fe317d to discokey:716d1cda7b464385bcbcc9760d56711d2ad258d62f7c5ebdbf7d0f3f94fe317d, tsmpActive
+2026/12/27 18:31:21 magicsock: updated disco key for peer [RR1DE] to d:716d1cda7b464385
+2026/12/27 18:31:21 Accept: ICMPv4{100.64.0.2:0 > 100.64.0.1:0} 84 icmp response ok
+2026/12/27 18:31:21 Accept: ICMPv4{100.64.0.1:0 > 100.64.0.2:0} 84 ok out
+2026/12/27 18:31:21 magicsock: disco: disco.Parse = *disco.Pong, <nil>
+2026/12/27 18:31:21 magicsock: disco: node [RR1DE] d:716d1cda7b464385 now using 203.0.113.22:41641 mtu=1360 tx=d907527177ed
+2026/12/27 18:31:21 magicsock: disco: disco.Parse = *disco.Ping, <nil>

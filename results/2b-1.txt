@@ -1,0 +1,13 @@
+
+[1m== stop headscale; ping for 10 s[0m
+97 packets transmitted, 97 received, 0% packet loss, time 9977ms
+longest gap between replies: 0.11 s
+state of a: Running
+
+[1m== restart tailscaled on a, control still down[0m
+state of a: NoState
+3 packets transmitted, 0 received, 100% packet loss, time 2069ms
+
+
+[1m== bring headscale back[0m
+a reaches b again after 3 s

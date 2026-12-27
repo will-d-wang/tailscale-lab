@@ -1,0 +1,10 @@
+pong from b (100.64.0.2) via DERP(derp1) in 3ms
+pong from b (100.64.0.2) via DERP(derp1) in 0s
+pong from b (100.64.0.2) via DERP(derp1) in 0s
+direct connection not established
+path: DERP derp1, b's home: derp1
+
+[1m== kill derp1[0m
+b's home is now derp2 after 3 s
+578 packets transmitted, 543 received, 6.05536% packet loss, time 59992ms
+longest gap between replies: 3.74 s

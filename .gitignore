@@ -1,0 +1,6 @@
+/bin/
+/src/
+*.diff
+# private notes
+/STUDY.md
+/issue-21947-comment.md

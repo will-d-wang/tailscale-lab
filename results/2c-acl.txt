@@ -1,0 +1,19 @@
+
+[1m== allow everything[0m
+port 8001 open
+port 8002 open
+
+[1m== allow only 8001[0m
+port 8001 open
+port 8002 blocked
+sender a:
+  (no acl drops)
+receiver b:
+tailscaled_inbound_dropped_packets_total{reason="acl"} 1
+
+[1m== restore[0m
+port 8002 open
+punt!
+punt!
+Terminated
+Terminated
